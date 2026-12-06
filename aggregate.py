@@ -22,7 +22,7 @@ plt.close()
 # about 32% of total revenue, almost double the East ($308,161.67).
 
 
-# ── Q2: How does revenue change month by month? ───────────────
+# Q2: How does revenue change month by month?
 print("-- Exercise 2 --")
 df["month"] = df["order_date"].dt.month
 q2 = df.groupby("month")["revenue"].sum().reset_index()
@@ -46,3 +46,40 @@ plt.savefig("charts/q2_monthly_trend.png", dpi=150, bbox_inches="tight")
 plt.close()
 # Finding: December is the peak month with $199,684.11 in revenue,
 # 26.5% above the monthly average of $157,883.43.
+
+
+# Q3: What does the typical order size look like?
+print("-- Exercise 3 --")
+print("Median order:", round(df["revenue"].median(), 2))
+print("Mean order:", round(df["revenue"].mean(), 2))
+
+plt.figure(figsize=(9, 5))
+plt.hist(df["revenue"], bins=20, color="steelblue", edgecolor="white")
+plt.title("Distribution of Order Revenue")
+plt.xlabel("Order Revenue ($)")
+plt.ylabel("Number of Orders")
+plt.tight_layout()
+plt.savefig("charts/q3_order_distribution.png", dpi=150, bbox_inches="tight")
+plt.close()
+# Finding: the distribution is right-skewed. The median order is $144.99
+# but the mean is $409.32, because a few very large orders pull the mean up.
+# A business analyst should use the median to describe a typical order.
+
+# Q4: Which product category brings in the most revenue?
+# A horizontal bar chart is the best choice here: it compares one number
+# across several categories, and long category names stay readable.
+print("-- Exercise 4 --")
+q4 = df.groupby("product_category")["revenue"].sum().sort_values()
+print(q4)
+
+plt.figure(figsize=(9, 5))
+plt.barh(q4.index, q4.values, color="steelblue")
+plt.title("Total Revenue by Product Category")
+plt.xlabel("Total Revenue ($)")
+plt.ylabel("Product Category")
+plt.tight_layout()
+plt.savefig("charts/q4_custom.png", dpi=150, bbox_inches="tight")
+plt.close()
+# Finding: Electronics is the top category with $622,376.87 in revenue,
+# about 32% of category revenue and 5 times more than Paper ($123,157.69).
+
